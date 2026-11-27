@@ -10,10 +10,6 @@
 	path = include/gibbsly_math
 	url = https://github.com/gibbsly/gm
 
-[submodule "include/gltf-mc"]
-	path = include/gltf-mc
-	url = https://github.com/FabianHummel/gltf-mc
-
 [submodule "include/callback_scheduler"]
 	path = include/callback_scheduler
 	url = https://github.com/FabianHummel/Callback-Scheduler
@@ -22,3 +18,7 @@
 	path = include/bookshelf
 	url = git@github.com:mcbookshelf/bookshelf.git
 	branch = v5
+
+[submodule "include/gltf-mc"]
+	path = include/gltf-mc
+	url = https://github.com/FabianHummel/gltf-mc
