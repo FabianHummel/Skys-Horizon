@@ -13,7 +13,7 @@ const int SH_EFFECT_ANIMATED_LOGO = 7;
 const int SH_EFFECT_SOLID_COLOR = 8;
 const int SH_EFFECT_CROSSHAIR = 9;
 
-// Item markers: alpha of the texel under UV0, or of the objmc marker for objmc models
+// Item markers: alpha of the texel under UV0, or of the gltf-mc marker for gltf-mc models
 const int SPACE_SKYBOX_ALPHA = 254;
 const int SPACE_WARP_ALPHA = 252;
 const int STATIONARY_SKYBOX_ALPHA = 251;

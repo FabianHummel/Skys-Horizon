@@ -1,7 +1,7 @@
 {
     "model": {
         "type": "minecraft:model",
-        "model": "skys_horizon:entity/phoenix",
+        "model": "skys_horizon:entity/phoenix/head",
         "tints": [
             {
                 "type": "minecraft:dye",

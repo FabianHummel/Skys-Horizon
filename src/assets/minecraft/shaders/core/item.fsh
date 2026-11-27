@@ -80,9 +80,9 @@ void main() {
         return;
     }
 
-    // Sky's Horizon / objmc
-    if (shIsObjmcModel == 1) {
-        color *= objmc_fragment_lighting(Pos, baseColor) * ColorModulator;
+    // Sky's Horizon / gltf-mc
+    if (shIsGltfmcModel == 1) {
+        color *= gltfmc_fragment_lighting(Pos, baseColor) * ColorModulator;
     } else {
         color *= vertexColor * ColorModulator;
     }

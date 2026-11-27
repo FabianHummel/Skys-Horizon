@@ -4,7 +4,7 @@
 #ifdef VSH
 
 void phoenix_vertex(inout ItemVertex v) {
-    v.pos += v.objmcOffset;
+    v.pos += v.gltfmcOffset;
 }
 
 #endif

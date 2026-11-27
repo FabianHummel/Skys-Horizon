@@ -8,7 +8,7 @@
 #include <skys_horizon:lib/noise.glsl>
 
 #ifdef VSH
-#include <objmc:vertex.glsl>
+#include <gltfmc:vertex.glsl>
 #endif
 
 // Locations: vanilla 0-6, host 7-9 (Pos, atlasSize, baseColor), Sky's Horizon 10-14
@@ -16,7 +16,7 @@ SH_FLAT_VARYING(10, ivec4, shEffect)
 SH_FLAT_VARYING(11, vec4, shPayload0)
 SH_FLAT_VARYING(12, vec4, shPayload1)
 SH_VARYING(13, vec3, shItemNormal)
-SH_FLAT_VARYING(14, int, shIsObjmcModel)
+SH_FLAT_VARYING(14, int, shIsGltfmcModel)
 
 #ifdef VSH
 struct ItemVertex {
@@ -24,9 +24,9 @@ struct ItemVertex {
     vec3 data; // vertex color, used as encoded data
     float yaw;
     vec2 uv;
-    bool isObjmc;
-    ivec4 objmcMarker;
-    vec3 objmcOffset;
+    bool isGltfmc;
+    ivec4 gltfmcMarker;
+    vec3 gltfmcOffset;
 
     vec3 pos;
     vec3 normal;
@@ -42,7 +42,7 @@ struct ItemVertex {
 #endif
 
 #ifdef FSH
-#include <objmc:fragment.glsl>
+#include <gltfmc:fragment.glsl>
 
 struct ItemFragment {
     vec4 color; // sampled texture
@@ -69,7 +69,7 @@ struct ItemFragment {
 
 // Order defines priority
 ivec2 sh_item_classify(ItemVertex v) {
-    if (v.isObjmc && v.objmcMarker.a <= SPACE_PLANET_ALPHAS.x && v.objmcMarker.a >= SPACE_PLANET_ALPHAS.y) {
+    if (v.isGltfmc && v.gltfmcMarker.a <= SPACE_PLANET_ALPHAS.x && v.gltfmcMarker.a >= SPACE_PLANET_ALPHAS.y) {
         return ivec2(SH_EFFECT_PLANET, 0);
     }
     if (v.marker.a == SPACE_WARP_ALPHA) {
@@ -84,7 +84,7 @@ ivec2 sh_item_classify(ItemVertex v) {
     if (v.marker.a == SPACESHIP_ALPHA && v.data != vec3(0.0)) {
         return ivec2(SH_EFFECT_SPACESHIP, 0);
     }
-    if (v.isObjmc && v.objmcMarker.a == PHOENIX_ALPHA) {
+    if (v.isGltfmc && v.gltfmcMarker.a == PHOENIX_ALPHA) {
         return ivec2(SH_EFFECT_PHOENIX, 0);
     }
     if (v.marker.a == HANGAR_CEILING_LIGHT_ALPHA) {
@@ -93,17 +93,17 @@ ivec2 sh_item_classify(ItemVertex v) {
     return ivec2(SH_EFFECT_NONE, 0);
 }
 
-ItemVertex sh_item_vertex(vec3 pos, ObjmcVertexData objmc) {
+ItemVertex sh_item_vertex(vec3 pos, GltfmcVertexData gltfmc) {
     ItemVertex v;
     v.marker = ivec4(texture(Sampler0, UV0) * 255.0 + 0.5);
     v.data = Color.rgb;
     v.yaw = -atan(Normal.x, Normal.z);
     v.uv = UV0;
-    v.isObjmc = objmc.isModel;
-    v.objmcMarker = objmc.marker;
-    v.objmcOffset = objmc.offset;
+    v.isGltfmc = gltfmc.isModel;
+    v.gltfmcMarker = gltfmc.marker;
+    v.gltfmcOffset = gltfmc.offset;
     v.pos = pos;
-    v.normal = objmc.normal;
+    v.normal = gltfmc.normal;
     v.modelView = ModelViewMat;
     v.hasClipPos = false;
     v.clipPos = vec4(0.0);
@@ -133,9 +133,9 @@ ItemVertex sh_item_vertex(vec3 pos, ObjmcVertexData objmc) {
         break;
 
         default:
-        // objmc models without a dedicated effect are only offset
-        if (v.isObjmc) {
-            v.pos += v.objmcOffset;
+        // gltfmc models without a dedicated effect are only offset
+        if (v.isGltfmc) {
+            v.pos += v.gltfmcOffset;
         }
         break;
     }
@@ -143,7 +143,7 @@ ItemVertex sh_item_vertex(vec3 pos, ObjmcVertexData objmc) {
     shEffect = v.effect;
     shPayload0 = v.payload0;
     shPayload1 = v.payload1;
-    shIsObjmcModel = objmc.isModel ? 1 : 0;
+    shIsGltfmcModel = gltfmc.isModel ? 1 : 0;
     return v;
 }
 

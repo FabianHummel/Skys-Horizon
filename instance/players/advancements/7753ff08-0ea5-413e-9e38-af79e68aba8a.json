@@ -4693,5 +4693,17 @@
     },
     "done": true
   },
+  "minecraft:recipes/building_blocks/white_wool_slab": {
+    "criteria": {
+      "has_white_wool": "2026-11-16 14:36:30 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/white_wool_stairs": {
+    "criteria": {
+      "has_white_wool": "2026-11-16 14:36:30 +0100"
+    },
+    "done": true
+  },
   "DataVersion": 5023
 }

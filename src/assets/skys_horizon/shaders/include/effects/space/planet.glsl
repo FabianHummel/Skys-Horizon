@@ -22,7 +22,7 @@ const vec3[] PLANET_ATMOSPHERE_COLORS = vec3[](
     );
 
 void planet_vertex(inout ItemVertex v) {
-    int planetId = SPACE_PLANET_ALPHAS.x - v.objmcMarker.a;
+    int planetId = SPACE_PLANET_ALPHAS.x - v.gltfmcMarker.a;
     vec3 planetPosition = PLANET_POSITIONS[planetId];
     vec3 planetDirection = planetPosition - PLAYER_ROT_MAT * spacePlayerPosition();
 
@@ -36,7 +36,7 @@ void planet_vertex(inout ItemVertex v) {
         scale += 1.0; // TODO: ~1 when player is near, but converges to ~5 at high distances.
     }
 
-    v.pos = rotate(v.objmcOffset * scale + planetDirection, rotation);
+    v.pos = rotate(v.gltfmcOffset * scale + planetDirection, rotation);
     v.modelView = withoutRotation(v.modelView);
 
     v.effect.y = planetId;

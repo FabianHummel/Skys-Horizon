@@ -70,9 +70,9 @@ void main() {
     #endif
 
     // Sky's Horizon
-    ObjmcVertexData objmc = objmc_vertex();
-    texCoord = objmc.atlasUv;
-    ItemVertex sh = sh_item_vertex(Pos, objmc);
+    GltfmcVertexData gltfmc = gltfmc_vertex();
+    texCoord = gltfmc.uv;
+    ItemVertex sh = sh_item_vertex(Pos, gltfmc);
     Pos = sh.pos;
     shItemNormal = sh.normal;
 

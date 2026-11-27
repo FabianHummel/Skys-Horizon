@@ -2,7 +2,8 @@
     "name": "Sky's Horizon",
     "author": "Fabian Hummel",
     "ignore": [
-        "instance"
+        "instance",
+        "resourcepacks"
     ],
     "data_pack": {
         "name": "Sky's Horizon",
@@ -21,13 +22,12 @@
             "include/animated_java-resourcepack",
             "include/nameless's_low-poly-guns",
             "include/debug_text",
-            "include/objmc-rs",
             "src"
         ]
     },
     "require": [
         "plugins.done_message",
-        "plugins.objmc-rs",
+        "include.gltf-mc",
         "plugins.marker_color",
         "plugins.dialog",
         "plugins.aseprite",
@@ -42,12 +42,8 @@
         "plugins.inline_function_declaration"
     ],
     "meta": {
-        "objmc": {
-            "binary": "include/objmc-rs/target/release/objmc-rs",
-            "models": {
-                "skys_horizon:space/planet/sorax4b": 249,
-                "skys_horizon:entity/phoenix": 238
-            }
+        "gltf-mc": {
+            "binary": "include/gltf-mc/target/release/gltf-mc"
         },
         "doc_convert": {
             "tool": "msword"
