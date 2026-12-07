@@ -13,6 +13,8 @@
             "include/generate_uuid",
             "include/gibbsly_math",
             "include/bookshelf/build/bs.raycast",
+            "include/bookshelf/build/bs.spline",
+            "include/cinemalya/build/datapack",
             "src"
         ]
     },
@@ -39,7 +41,8 @@
         "beet.contrib.livereload",
         "plugins.inline_function_declaration",
         "plugins.generate_auto_called_nested_functions",
-        "plugins.inline_function_declaration"
+        "plugins.inline_function_declaration",
+        "assets.terrain"
     ],
     "meta": {
         "gltf-mc": {

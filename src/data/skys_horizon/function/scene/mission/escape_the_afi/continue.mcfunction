@@ -1,1 +1,0 @@
-function skys_horizon:scene/mission/crash_on_sorax4b/start

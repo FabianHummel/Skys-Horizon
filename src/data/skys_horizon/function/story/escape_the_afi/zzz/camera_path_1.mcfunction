@@ -1,0 +1,1 @@
+function #cinemalya:v1/launch_path {with:{duration:400,ease:"ease_in_out",smoothing:1,delay:0,gamemode:"restore",precise_rotation:true,tags:[],waypoints:[{args:[147.30,15.42,-1.01,-48.42,17.88]},{args:[148.88,14.09,-0.95,-26.71,13.74]},{args:[151.02,13.77,-0.56,40.61,16.95]},{args:[151.47,14.40,1.54,102.01,16.97]},{args:[150.52,14.82,2.98,144.42,19.85]}]}}

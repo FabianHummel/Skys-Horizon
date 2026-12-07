@@ -1,4 +1,4 @@
-function skys_horizon:scene/mission/show_mission_title_with_bg {\
+function skys_horizon:story/show_mission_title_with_bg {\
     title: 'Chapter IV',\
     subtitle: '- What a World -'\
 }

@@ -13,7 +13,7 @@ function skys_horizon:scene/screen/display_solid_color {\
 function cb:schedule {\
     ticks: 140,\
     selector: "@s",\
-    command: "function skys_horizon:scene/mission/show_mission_title_with_bg {\
+    command: "function skys_horizon:story/show_mission_title_with_bg {\
         title: 'Chapter III',\
         subtitle: '- Escaping the AFI -'\
     }"\
@@ -28,5 +28,5 @@ function cb:schedule {\
 function cb:schedule {\
     ticks: 200,\
     selector: "@s",\
-    command: "execute at b93763b7-2e97-422b-8bfc-0daa882a2df2 rotated 180 0 run function skys_horizon:scene/mission/escape_the_afi/starting_sequence/summon {args:{}}"\
+    command: "function skys_horizon:story/escape_the_afi/zzz/camera_path_1"\
 }

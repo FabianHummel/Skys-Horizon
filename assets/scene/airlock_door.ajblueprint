@@ -1,7 +1,7 @@
 {
 	"meta": {
 		"format": "animated-java:format/blueprint",
-		"format_version": "1.10.1",
+		"format_version": "1.12.0",
 		"uuid": "fbcf494b-51de-da1f-4c5c-d93dc3c9111f",
 		"save_location": "/Users/fabian/Documents/Projects/Sky's Horizon/assets/scene/airlock_door.ajblueprint",
 		"last_used_blueprint_id": "skys_horizon:scene/airlock_door"
@@ -13,7 +13,7 @@
 	"blueprint_settings": {
 		"blueprint_id": "skys_horizon:scene/airlock_door",
 		"render_box": [48, 48],
-		"target_minecraft_version": "26.2",
+		"target_minecraft_version": "26.3",
 		"resource_pack": "../../include/animated_java-resourcepack",
 		"data_pack": "../../include/animated_java-datapack",
 		"interpolation_duration": 3,
@@ -362,6 +362,7 @@
 			"locked": false,
 			"scope": 0,
 			"selected": false,
+			"visibility": true,
 			"_static": {
 				"properties": {},
 				"temp_data": {}
@@ -369,6 +370,9 @@
 			"origin": [0, 0, 0],
 			"rotation": [0, 0, 0],
 			"color": 0,
+			"objcubed_body_part": -1,
+			"objcubed_equipment_part": "",
+			"objcubed_equipment_rest": {},
 			"onSummonFunction": "",
 			"configs": {
 				"default": {},
@@ -381,7 +385,6 @@
 			"reset": false,
 			"shade": true,
 			"mirror_uv": false,
-			"visibility": true,
 			"autouv": 0,
 			"isOpen": true,
 			"primary_selected": false
@@ -393,6 +396,7 @@
 			"locked": false,
 			"scope": 0,
 			"selected": false,
+			"visibility": true,
 			"_static": {
 				"properties": {},
 				"temp_data": {}
@@ -400,6 +404,9 @@
 			"origin": [-24, 0, 0],
 			"rotation": [0, 0, 0],
 			"color": 0,
+			"objcubed_body_part": -1,
+			"objcubed_equipment_part": "",
+			"objcubed_equipment_rest": {},
 			"onSummonFunction": "",
 			"configs": {
 				"default": {},
@@ -412,7 +419,6 @@
 			"reset": false,
 			"shade": true,
 			"mirror_uv": false,
-			"visibility": true,
 			"autouv": 0,
 			"isOpen": true,
 			"primary_selected": false
@@ -449,13 +455,14 @@
 			]
 		}
 	],
+	"texture_groups": [],
 	"textures": [],
 	"variants": {
 		"default": {
 			"name": "default",
 			"display_name": "Default",
 			"uuid": "1aaefbd9-1de3-5cbc-9324-5ebab31fa2f5",
-			"texture_map": {},
+			"slot_textures": {},
 			"excluded_nodes": [],
 			"is_default": true
 		},
@@ -478,6 +485,8 @@
 			"start_delay": "",
 			"loop_delay": "0",
 			"excluded_nodes": [],
+			"preview_variants": [],
+			"preview_texture_slots": {},
 			"animators": {
 				"a7b62ff8-f9f5-2e6b-f464-48dccc901160": {
 					"name": "left_doorside",
@@ -575,7 +584,8 @@
 									"function": "fill ~ ~ ~ ~ ~2 ~ minecraft:air",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "14511522-08fa-7ab4-9196-e66c9663ba69",
@@ -595,7 +605,8 @@
 									"function": "fill ^-1 ^ ^ ^1 ^2 ^ minecraft:air",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "886430aa-593d-47e5-58c0-05ff6b5994c0",
@@ -615,7 +626,8 @@
 									"function": "playsound minecraft:block.beacon.activate block @a ~ ~ ~ 1.0 2.0\ntag @s add skys_horizon.scene.airlock_door.open\n\n",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "ecb817a7-9f08-48f8-9c3f-ece0aaed4f1a",
@@ -635,7 +647,8 @@
 									"function": "tag @s remove skys_horizon.scene.airlock_door.closed\n",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "96a9099f-a716-e4b5-0717-920d7def43fc",
@@ -756,7 +769,7 @@
 			"override": false,
 			"length": 1,
 			"snapping": 20,
-			"selected": false,
+			"selected": true,
 			"saved": true,
 			"path": "/Users/fabian/Downloads/model.animation.json",
 			"scope": 0,
@@ -765,6 +778,8 @@
 			"start_delay": "",
 			"loop_delay": "0",
 			"excluded_nodes": [],
+			"preview_variants": [],
+			"preview_texture_slots": {},
 			"animators": {
 				"a7b62ff8-f9f5-2e6b-f464-48dccc901160": {
 					"name": "left_doorside",
@@ -862,7 +877,8 @@
 									"function": "fill ~ ~ ~ ~ ~2 ~ minecraft:barrier",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "14511522-08fa-7ab4-9196-e66c9663ba69",
@@ -882,7 +898,8 @@
 									"function": "fill ^-1 ^ ^ ^-1 ^2 ^ minecraft:barrier\nfill ^1 ^ ^ ^1 ^2 ^ minecraft:barrier\n",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "886430aa-593d-47e5-58c0-05ff6b5994c0",
@@ -902,7 +919,8 @@
 									"function": "playsound minecraft:block.beacon.deactivate block @a ~ ~ ~ 1.0 2.0\ntag @s add skys_horizon.scene.airlock_door.closed\n",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "9b49b6f7-3c94-2c96-e4bf-391d7269fac3",
@@ -922,7 +940,8 @@
 									"function": "tag @s remove skys_horizon.scene.airlock_door.open\n",
 									"execute_condition": "",
 									"repeat": false,
-									"repeat_frequency": 1
+									"repeat_frequency": 1,
+									"repeat_duration": 0
 								}
 							],
 							"uuid": "da28f312-51f0-7b43-deb9-e38d6e28f3f5",

@@ -22,3 +22,6 @@
 [submodule "include/gltf-mc"]
 	path = include/gltf-mc
 	url = https://github.com/FabianHummel/gltf-mc
+[submodule "include/cinemalya"]
+	path = include/cinemalya
+	url = git@github.com:Stoupy51/Cinemalya.git

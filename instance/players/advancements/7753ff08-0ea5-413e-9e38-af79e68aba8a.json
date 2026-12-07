@@ -1760,7 +1760,8 @@
   "minecraft:adventure/kill_all_mobs": {
     "criteria": {
       "minecraft:zombie": "2026-02-21 15:32:18 +0100",
-      "minecraft:slime": "2026-06-28 14:14:07 +0200"
+      "minecraft:slime": "2026-06-28 14:14:07 +0200",
+      "minecraft:shulker": "2026-12-07 02:57:19 +0100"
     },
     "done": false
   },
@@ -4702,6 +4703,18 @@
   "minecraft:recipes/building_blocks/white_wool_stairs": {
     "criteria": {
       "has_white_wool": "2026-11-16 14:36:30 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/pale_oak_hanging_sign": {
+    "criteria": {
+      "has_stripped_log": "2026-12-07 02:43:33 +0100"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/chiseled_cinnabar": {
+    "criteria": {
+      "has_slab": "2026-12-07 03:30:33 +0100"
     },
     "done": true
   },

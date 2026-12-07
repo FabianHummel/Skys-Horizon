@@ -1,0 +1,1 @@
+function skys_horizon:story/crash_on_sorax4b/start
